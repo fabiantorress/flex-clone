@@ -1,0 +1,3 @@
+# Los atributos de tarea son un contrato compartido, incluidos los de Insights
+
+El clon escribe en las tareas todos los atributos que hoy escriben Flex y `callcentrever2`, con los mismos nombres y la misma forma: `client`, `context`, `task`, `task_properties`, `task_actions`, `conference`, `customers.*`, `conversations.*`, etc. Lo hace aunque Flex Insights quede fuera, porque los leen los Lambdas de eventos de TaskRouter, las tablas de DynamoDB y MySQL y los reportes que se arman a partir de ellos. Algunos nombres parecerán innecesarios (por ejemplo `conversations.conversation_attribute_3`), pero no se renombran ni se eliminan sin revisar antes a todos sus lectores.

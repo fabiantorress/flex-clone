@@ -1,0 +1,25 @@
+{
+  "name": "@flex-clone/bff",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/local/server.ts",
+    "build": "esbuild src/lambda.ts --bundle --platform=node --target=node22 --format=cjs --outfile=dist/index.js --sourcemap --external:@aws-sdk/*",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.840.0",
+    "@flex-clone/shared": "workspace:*",
+    "jose": "^6.0.11",
+    "twilio": "^5.7.2",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.150",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.5",
+    "tsx": "^4.20.3"
+  }
+}

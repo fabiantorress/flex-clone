@@ -1,0 +1,3 @@
+# Estado en tiempo real: Event Streams → BFF → Sync maps propias
+
+La vista Teams, las colas en tiempo real y el monitoreo se alimentan de Sync maps que el BFF mantiene en cada cuenta: agentes, tareas activas y estadísticas por cola. El BFF recibe los eventos de TaskRouter por **Twilio Event Streams** y no por el callback del workspace. Ese callback admite un solo destino y ya lo usa el Lambda `tw_flex_rc_tr_ev_serverless`, que no queremos tocar. Las estadísticas por cola se refrescan desde la API de estadísticas en tiempo real de TaskRouter, en vez de recalcularse a partir de los eventos, para que no se desvíen. Reemplazamos así las live queries y las Sync maps de Insights, que solo existen con Flex.

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens (shadcn). El tema oscuro es el de Flex (Twilio Paste dark) y es el de
+   por defecto; el claro se elige con el botón del encabezado. Los colores del
+   tenant (barra lateral, primario) se pisan desde config.json (applyTheme.ts). */
+:root {
+  --background: #f4f4f6;
+  --foreground: #121c2d;
+  --card: #ffffff;
+  --card-foreground: #121c2d;
+  --popover: #ffffff;
+  --popover-foreground: #121c2d;
+  --muted: #eef0f4;
+  --muted-foreground: #606b85;
+  --accent: #e8eaf0;
+  --accent-foreground: #121c2d;
+  --border: #e1e3ea;
+  --input: #c9ccd6;
+  --ring: #0263e0;
+  --primary: #0263e0;
+  --primary-foreground: #ffffff;
+  --link: #0263e0;
+  --success: #14b053;
+  --destructive: #d61f1f;
+  --warning: #f47c22;
+  --header: #1f304c;
+  --header-foreground: #ffffff;
+  --sidebar: #121c2d;
+  --sidebar-foreground: #ffffff;
+  --sidebar-accent: #0263e0;
+  --status-available: #14b053;
+  --status-unavailable: #d61f1f;
+  --status-offline: #8891aa;
+  --radius: 0.25rem;
+}
+
+.dark {
+  --background: #0d131c;
+  --foreground: #f4f4f6;
+  --card: #121c2d;
+  --card-foreground: #f4f4f6;
+  --popover: #1f2229;
+  --popover-foreground: #ebecf0;
+  --muted: #121c2d;
+  --muted-foreground: #8891aa;
+  --accent: #1f304c;
+  --accent-foreground: #f4f4f6;
+  --border: #1f304c;
+  --input: #394762;
+  --link: #008cff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-link: var(--link);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-header: var(--header);
+  --color-header-foreground: var(--header-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-status-available: var(--status-available);
+  --color-status-unavailable: var(--status-unavailable);
+  --color-status-offline: var(--status-offline);
+  --radius-md: var(--radius);
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* En la capa base para que las utilidades (border-transparent, etc.) la pisen. */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  /* Scrollbars discretas en el tema oscuro, como en Flex. */
+  .dark * {
+    scrollbar-color: #394762 transparent;
+  }
+}

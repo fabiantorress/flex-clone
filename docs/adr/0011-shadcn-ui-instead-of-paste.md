@@ -1,0 +1,3 @@
+# shadcn/ui (Radix + Tailwind) en lugar de Twilio Paste
+
+La interfaz se construye con shadcn/ui, Tailwind y Radix. El tema de cada instancia se define con variables CSS cargadas en tiempo de ejecución desde su `config.json`, y la tabla de Teams usa TanStack Table. Paste traía el aspecto de Flex de fábrica, pero lo descartamos por tres motivos: el theming por instancia en tiempo de ejecución es más simple con variables CSS, los componentes quedan en nuestro repo y se pueden modificar, y `callcentrever2` usa sobre todo Bulma y SCSS, así que se reescribe de todos modos. El layout de Flex se reproduce a mano, para que los agentes no tengan que volver a capacitarse.

@@ -1,0 +1,21 @@
+{
+  "instanceId": "acuba-dev",
+  "tenant": {
+    "id": "acuba",
+    "name": "ACuba"
+  },
+  "environment": "dev",
+  "branding": {
+    "showDevBadge": true,
+    "logoUrl": "https://REEMPLAZAR/logo-acuba.png",
+    "logoWidth": 90,
+    "logoHeight": 35,
+    "colors": {
+      "primary": "#0263e0",
+      "primaryForeground": "#ffffff",
+      "sidebar": "#FF8800",
+      "sidebarForeground": "#ffffff",
+      "sidebarAccent": "#CC5500"
+    }
+  }
+}

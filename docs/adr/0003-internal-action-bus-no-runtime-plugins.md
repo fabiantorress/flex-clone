@@ -1,0 +1,3 @@
+# Bus de acciones y zonas con nombre, sin plugins cargados en tiempo de ejecución
+
+La app tiene un bus de acciones al estilo de Flex: cada acción del agente (aceptar, transferir, completar, llamar…) admite hooks `before`/`after` y puede reemplazarse. También tiene zonas de la interfaz con nombre donde se inyectan componentes. Las funciones extra (los plugins actuales) se escriben como módulos internos del mismo repo. No construimos un sistema de plugins descargados en tiempo de ejecución como el de Flex, porque solo nosotros extendemos la app. Así portar los plugins existentes es casi mecánico, sin pagar el costo de versionar y cargar paquetes remotos.
